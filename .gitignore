@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+
+dataset/
+
+models/X_train.pkl
+models/X_test.pkl
+models/y_train.pkl
+models/y_test.pkl
+models/neural_network.pkl
+models/logistic_regression.pkl
+models/naive_bayes.pkl
+models/*_results.pkl

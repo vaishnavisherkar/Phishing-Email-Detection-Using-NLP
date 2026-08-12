@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Email Security Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-icon">🛡️</div>
+            <h1>AI-Driven Phishing <span class="highlight">Email Detection</span></h1>
+        </header>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <span class="icon">✨</span>
+            <p>Check email to see if it is safe or a phishing attempt.</p>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="section-title">
+                <span class="icon">📝</span>
+                <h2>Email Content</h2>
+            </div>
+            <p class="section-subtitle">Paste the complete email content below for analysis.</p>
+
+            <form action="/predict" method="POST">
+                <textarea
+                    name="email"
+                    placeholder="Paste the full email content here..."
+                    required>{{ email_text }}</textarea>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" type="submit">
+                        <span class="icon">🔍</span> Analyze Email
+                    </button>
+                    <button class="btn btn-secondary" type="button" onclick="window.location.href='/'">
+                        <span class="icon">🗑️</span> Clear Content
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        {% if prediction %}
+        <div class="result-box">
+            
+            <div class="result-details">
+                {% if prediction == "PHISHING EMAIL" %}
+                <div class="result-icon icon-danger">⚠️</div>
+                <div class="result-text">
+                    <h3 class="text-danger">Phishing Email</h3>
+                    <p>This email looks suspicious and shows signs of being a phishing attempt.</p>
+                </div>
+                {% else %}
+                <div class="result-icon icon-success">✅</div>
+                <div class="result-text">
+                    <h3 class="text-success">Legitimate Email</h3>
+                    <p>This email looks safe and does not show signs of phishing.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="confidence-details">
+                <div class="confidence-header">
+                    <span class="icon">📊</span>
+                    <span>Confidence Score</span>
+                </div>
+                {% if prediction == "PHISHING EMAIL" %}
+                <h2 class="score score-danger">{{ confidence }}%</h2>
+                {% else %}
+                <h2 class="score score-success">{{ confidence }}%</h2>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endif %}
+
+        <!-- Footer -->
+        <footer>
+            🛡️ Developed by Vaishnavi Sherkar
+        </footer>
+    </div>
+
+</body>
+</html>
